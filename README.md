@@ -36,3 +36,7 @@ npx serve .
 # o con Python:
 python -m http.server 3000
 ```
+
+## Licencia
+
+Distribuido bajo licencia **MIT**. Consulta el archivo [LICENSE](./LICENSE) para más detalles.
