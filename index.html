@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trolebús Pullman Standard 814 · Croquis Arquitectónico Valparaíso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="paper-stage" id="paper-stage">
+    <!-- WebGL Canvas -->
+    <canvas id="scene-canvas" aria-label="Croquis 3D del Trolebús Pullman Standard 814 de Valparaíso"></canvas>
+
+    <!-- Subtle archival cotton-paper fiber & vignette overlay -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Hairline drafting sheet frame -->
+    <div class="drafting-border" aria-hidden="true"></div>
+
+    <!-- Top-left architectural title plate (collapsible, defaults collapsed on mobile) -->
+    <header class="title-plate" id="title-plate">
+      <div class="plate-header-row">
+        <div class="plate-heading">
+          <div class="plate-eyebrow" data-i18n="eyebrow">Patrimonio Ciudad de Valparaíso</div>
+          <h1 class="plate-title" data-i18n="title">Trolebús Pullman Standard 814</h1>
+        </div>
+        <button
+          id="btn-plate-toggle"
+          class="plate-toggle-btn"
+          type="button"
+          aria-expanded="true"
+          aria-controls="plate-body"
+          aria-label="Replegar información"
+          title="Replegar información"
+        >
+          <svg class="plate-toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+      <div class="plate-body" id="plate-body">
+        <p class="plate-subtitle" data-i18n="subtitle">Croquis isométrico interactivo · 1953 · Esc. 1:50</p>
+        <p class="plate-history" id="plate-history">
+          La red de Trolebuses de Valparaíso son parte del sistema del Transporte Metropolitano de Valparaíso. Opera desde 1952, siendo actualmente la única red de trolebús en Chile y la segunda más antigua de Sudamérica. Desde sus inicios fue de propiedad estatal, pero a partir de 1982 han sido empresas privadas las encargadas de administrarlos. Desde 2007 el sistema es administrado por Trolebuses de Chile S. A. encargados de la
+          <a href="https://es.wikipedia.org/wiki/Anexo:Unidad_8_del_TMV" target="_blank" rel="noopener noreferrer">Unidad 8</a>
+          del
+          <a href="https://es.wikipedia.org/wiki/Transporte_Metropolitano_de_Valpara%C3%ADso" target="_blank" rel="noopener noreferrer">Transporte Metropolitano de Valparaíso</a>.
+          Actualmente operan los recorridos 801 y 802, y los servicios E01 al E05 bajo
+          <a href="https://es.wikipedia.org/wiki/Red_Valpara%C3%ADso_de_Movilidad" target="_blank" rel="noopener noreferrer">Red Valparaíso de Movilidad</a>.
+          <a class="wiki-link" href="https://es.wikipedia.org/wiki/Trolebuses_de_Valpara%C3%ADso" target="_blank" rel="noopener noreferrer">Enlace a Wikipedia ↗</a>
+        </p>
+        <div class="plate-specs">
+          <span data-i18n="specs.length">Largo 11.40 m</span>
+          <span>·</span>
+          <span data-i18n="specs.motor">Motor G.E. 43 CX</span>
+          <span>·</span>
+          <span data-i18n="specs.voltage">520V CC</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top-right language selector & camera hint -->
+    <div class="top-right-bar">
+      <div class="lang-switcher" role="group" aria-label="Idioma">
+        <button class="lang-btn is-active" data-lang="es" type="button" aria-pressed="true" title="Español">ES</button>
+        <button class="lang-btn" data-lang="en" type="button" aria-pressed="false" title="English">EN</button>
+        <button class="lang-btn" data-lang="de" type="button" aria-pressed="false" title="Deutsch">DE</button>
+        <button class="lang-btn" data-lang="fr" type="button" aria-pressed="false" title="Français">FR</button>
+        <button class="lang-btn" data-lang="pt" type="button" aria-pressed="false" title="Português">PT</button>
+      </div>
+      <aside class="compass-hint" aria-label="Controles de cámara">
+        <span data-i18n="hints.orbit">Arrastrar: orbitar</span>
+        <span>·</span>
+        <span data-i18n="hints.zoom">Rueda: zoom</span>
+        <span>·</span>
+        <span data-i18n="hints.pan">Click derecho: mover</span>
+      </aside>
+    </div>
+
+    <!-- Projected 3D architectural callout pins -->
+    <div id="callouts-layer" class="callouts-layer" aria-label="Anotaciones técnicas"></div>
+
+    <!-- Active callout detail card -->
+    <article id="callout-card" class="callout-card" hidden>
+      <div class="callout-card-head">
+        <span id="callout-card-num" class="callout-card-num">1</span>
+        <h2 id="callout-card-title" class="callout-card-title"></h2>
+        <button id="callout-card-close" class="callout-card-close" type="button" aria-label="Cerrar nota">×</button>
+      </div>
+      <p id="callout-card-body" class="callout-card-body"></p>
+    </article>
+
+    <!-- Bottom architectural drafting toolbar -->
+    <nav class="drafting-toolbar" aria-label="Herramientas del croquis">
+      <!-- Camera Presets -->
+      <div class="tool-group" role="group" aria-label="Vistas de cámara">
+        <button class="tool-btn is-active" data-camera="isometric" data-i18n="cameras.isometric" type="button">Isométrica</button>
+        <button class="tool-btn" data-camera="side" data-i18n="cameras.side" type="button">Alzado</button>
+        <button class="tool-btn" data-camera="cab" data-i18n="cameras.cab" type="button">Cabina</button>
+        <button class="tool-btn" data-camera="motor" data-i18n="cameras.motor" type="button">Motor</button>
+      </div>
+
+      <span class="tool-sep" aria-hidden="true"></span>
+
+      <!-- Zoom Controls -->
+      <div class="tool-group zoom-group" role="group" aria-label="Control de zoom">
+        <button id="btn-zoom-out" class="tool-btn zoom-btn" type="button" title="Alejar (−)" aria-label="Alejar zoom">−</button>
+        <span class="zoom-label" id="zoom-readout">100%</span>
+        <button id="btn-zoom-in" class="tool-btn zoom-btn" type="button" title="Acercar (+)" aria-label="Acercar zoom">+</button>
+      </div>
+
+      <span class="tool-sep" aria-hidden="true"></span>
+
+      <!-- Interactive Toggles -->
+      <div class="tool-group" role="group" aria-label="Acciones e indicadores">
+        <button id="btn-doors" class="tool-btn" data-i18n="actions.doors" type="button" aria-pressed="false">Puertas</button>
+        <button id="btn-motion" class="tool-btn" data-i18n="actions.motion" type="button" aria-pressed="false">En Marcha</button>
+        <button id="btn-catenary" class="tool-btn is-active" data-i18n="actions.catenary" type="button" aria-pressed="true">Catenarias</button>
+        <button id="btn-notes" class="tool-btn is-active" data-i18n="actions.notes" type="button" aria-pressed="true">Notas</button>
+      </div>
+
+      <span class="tool-sep" aria-hidden="true"></span>
+
+      <!-- Heritage Palettes -->
+      <div class="tool-group" role="group" aria-label="Paleta de acuarela">
+        <button class="tool-btn swatch-btn is-active" data-palette="classicGreen" type="button">
+          <i class="swatch swatch-green"></i><span data-i18n="palettes.classicGreen">Verde 1953</span>
+        </button>
+        <button class="tool-btn swatch-btn" data-palette="valpoBlue" type="button">
+          <i class="swatch swatch-blue"></i><span data-i18n="palettes.valpoBlue">Azul 715</span>
+        </button>
+        <button class="tool-btn swatch-btn" data-palette="inkMono" type="button">
+          <i class="swatch swatch-ink"></i><span data-i18n="palettes.inkMono">Tinta</span>
+        </button>
+      </div>
+
+      <span class="tool-sep" aria-hidden="true"></span>
+
+      <!-- Style Popover Trigger -->
+      <div class="tool-group tool-settings-wrap">
+        <button id="btn-settings" class="tool-btn" data-i18n="actions.settings" type="button" aria-expanded="false">Ajustes</button>
+        <div id="settings-popover" class="settings-popover" hidden>
+          <label class="slider-row">
+            <span data-i18n="settings.watercolor">Acuarela</span>
+            <input id="slider-watercolor" type="range" min="0" max="1.6" step="0.05" value="1.0" />
+          </label>
+          <label class="slider-row">
+            <span data-i18n="settings.ink">Tinta y trazos</span>
+            <input id="slider-ink" type="range" min="0" max="1.5" step="0.05" value="1.0" />
+          </label>
+          <label class="slider-row">
+            <span data-i18n="settings.hatch">Achurado / punteado</span>
+            <input id="slider-hatch" type="range" min="0" max="1.5" step="0.05" value="0.75" />
+          </label>
+          <button id="btn-export" class="export-btn" data-i18n="settings.exportPng" type="button">Guardar lámina PNG</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

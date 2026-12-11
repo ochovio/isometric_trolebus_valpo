@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+.env
+.env.*
+*.log
+
+# Imágenes locales de referencia (no necesarias en el código web)
+*.jpg
+*.jpeg
+*.webp

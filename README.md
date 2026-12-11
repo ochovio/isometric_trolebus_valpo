@@ -1,0 +1,38 @@
+# Trolebús Pullman Standard 814 · Valparaíso (WebGL / Three.js)
+
+Croquis arquitectónico isométrico interactivo en **WebGL / Three.js** del histórico trolebús eléctrico **Pullman Standard 814** de Valparaíso, Chile, con estética de acuarela y tinta inspirada en ilustración técnica patrimonial.
+
+Demo en línea: [troley.ochovio.cl](https://troley.ochovio.cl/)
+
+## Características principales
+
+- **Proyección ortográfica isométrica y vistas dedicadas**: `Isométrica`, `Alzado`, `Cabina` y `Motor`, además de control de zoom `+` / `−` y órbita libre con `OrbitControls`.
+- **Shaders GLSL de acuarela y tinta**: lavado orgánico 3D en pigmentos, acumulación en bordes, achurado y punteado en sombras, contornos de silueta (`BackSide`) y aristas arquitectónicas (`EdgesGeometry`).
+- **Modelo 3D detallado del Pullman Standard 814**:
+  - Piso elevado con cajas de escalera empotradas de **dos peldaños** en ambas puertas.
+  - Distribución interior con banquetas longitudinales sobre los cuatro pasa-ruedas, asientos dobles en el salón y banqueta corrida de ancho completo en el fondo.
+  - Motor eléctrico **G.E. 43 CX** y banco de contactores alojados en el voladizo trasero bajo la línea de ventanas.
+  - Techo abovedado continuo, ventanas superiores *standee*, puerta delantera de 4 hojas con paños vidriados superiores e inferiores, troles/plumas de 520V CC y recuperadores traseros.
+- **Animación y seguridad**: apertura/cierre de puertas plegables y bloqueo automático que cierra las puertas antes de iniciar `En Marcha`, desplazando ruedas, calzada de adoquines y postes de catenaria de forma sincronizada.
+- **Calzada de adoquines**: calle dibujada a tinta de doble ancho del vehículo con desvanecimiento suave hacia el papel.
+- **Paletas e idiomas**: 3 paletas (`Verde 1953`, `Azul 715`, `Tinta`), panel de ajustes de trazo, exportación a PNG y selector en **5 idiomas** (`ES`, `EN`, `DE`, `FR`, `PT`), con ficha histórica replegable optimizada para móvil.
+
+## Estructura del proyecto
+
+- `index.html` — Estructura de la lámina, controles y carga de Three.js `0.170.0` vía `importmap`.
+- `styles.css` — Diseño editorial sobre papel de algodón y adaptación móvil.
+- `js/shaders.js` — Shaders GLSL de acuarela, contornos y paletas de color.
+- `js/trolleyModel.js` — Geometría procedural, interior, puertas animadas y puntos de anotación.
+- `js/environment.js` — Calzada de adoquines en shader, sombra de acuarela y catenaria móvil.
+- `js/i18n.js` — Diccionario completo en español, inglés, alemán, francés y portugués.
+- `js/main.js` — Escena WebGL, cámara ortográfica, transiciones, bloqueo de marcha e interfaz.
+
+## Ejecución local
+
+Al usar ES modules nativos (`<script type="importmap">`), basta con servir la carpeta mediante cualquier servidor HTTP estático (por ejemplo):
+
+```bash
+npx serve .
+# o con Python:
+python -m http.server 3000
+```
