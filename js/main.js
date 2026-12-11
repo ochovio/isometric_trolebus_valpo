@@ -85,12 +85,12 @@ function init() {
   // State
   const state = {
     lang: 'es',
-    plateCollapsed: false,
+    plateCollapsed: true,
     isMoving: false,
     pendingMotion: false,
     doorsOpen: false,
     catenaryVisible: true,
-    notesVisible: true,
+    notesVisible: false,
     activeHotspotId: null,
     activePreset: 'isometric',
   };
@@ -240,6 +240,7 @@ function init() {
   const titlePlate = document.getElementById('title-plate');
   const btnPlateToggle = document.getElementById('btn-plate-toggle');
   const plateHistory = document.getElementById('plate-history');
+  const plateCredits = document.getElementById('plate-credits');
   const btnZoomIn = document.getElementById('btn-zoom-in');
   const btnZoomOut = document.getElementById('btn-zoom-out');
   const langSwitcher = document.querySelector('.lang-switcher');
@@ -287,6 +288,7 @@ function init() {
     });
 
     plateHistory.innerHTML = dict.historyHtml;
+    plateCredits.innerHTML = dict.creditsHtml;
     langSwitcher.setAttribute('aria-label', dict.langGroupLabel);
     btnZoomOut.title = dict.zoom.out;
     btnZoomOut.setAttribute('aria-label', dict.zoom.out);
@@ -325,8 +327,8 @@ function init() {
     });
   });
 
-  // Default collapsed on mobile viewports, expanded on desktop
-  setPlateCollapsed(window.matchMedia('(max-width: 768px)').matches);
+  // Default collapsed on initial visit (both desktop and mobile)
+  setPlateCollapsed(true);
   let savedLang = 'es';
   try {
     savedLang = localStorage.getItem('trolley_lang') || 'es';

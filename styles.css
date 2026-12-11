@@ -203,6 +203,27 @@ body {
   color: var(--ink-muted);
 }
 
+.plate-credits {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px dashed var(--ink-hairline);
+  font-size: 9.8px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  pointer-events: auto;
+}
+
+.plate-credits a {
+  color: var(--accent-green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.plate-credits a:hover {
+  color: var(--ink);
+}
+
 /* Top-right language switcher & camera hint */
 .top-right-bar {
   position: absolute;
