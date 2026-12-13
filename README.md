@@ -21,11 +21,13 @@ Demo en línea: [troley.ochovio.cl](https://troley.ochovio.cl/)
 
 - `index.html` — Estructura de la lámina, controles y carga de Three.js `0.170.0` vía `importmap`.
 - `styles.css` — Diseño editorial sobre papel de algodón y adaptación móvil.
+- `models/pullman814.glb` — Modelo 3D optimizado para WebGL (exterior base de RP 911 ® adaptado en Blender con interior patrimonial y pivotes articulados).
 - `js/shaders.js` — Shaders GLSL de acuarela, contornos y paletas de color.
-- `js/trolleyModel.js` — Geometría procedural, interior, puertas animadas y puntos de anotación.
+- `js/trolleyModel.js` — Carga de `pullman814.glb`, inyección de materiales acuarela/tinta, animación de puertas/ruedas, rotulación y puntos de anotación.
 - `js/environment.js` — Calzada de adoquines en shader, sombra de acuarela y catenaria móvil.
 - `js/i18n.js` — Diccionario completo en español, inglés, alemán, francés y portugués.
 - `js/main.js` — Escena WebGL, cámara ortográfica, transiciones, bloqueo de marcha e interfaz.
+- `ATTRIBUTION.md` — Créditos y atribución detallada del modelo 3D.
 
 ## Ejecución local
 
@@ -37,6 +39,12 @@ npx serve .
 python -m http.server 3000
 ```
 
+## Créditos y Atribución
+
+- Proyecto web realizado por [OCHOVIO](https://ochovio.com) y Google Gemini desde Valparaíso, Chile ([Ko-Fi](https://ko-fi.com/ochovio)).
+- Modelo 3D "Trolleybus Pullman Standard" creado por RP 911 ®, obtenido desde [3D Warehouse](https://3dwarehouse.sketchup.com/tos) (conforme a las condiciones de uso de la plataforma).
+- Consulta más detalles en [ATTRIBUTION.md](./ATTRIBUTION.md).
+
 ## Licencia
 
-Distribuido bajo licencia **MIT**. Consulta el archivo [LICENSE](./LICENSE) para más detalles.
+El código de la aplicación web se distribuye bajo licencia **MIT**. Consulta [LICENSE](./LICENSE) y [ATTRIBUTION.md](./ATTRIBUTION.md) para más detalles.
