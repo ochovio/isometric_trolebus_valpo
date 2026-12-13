@@ -11,8 +11,9 @@ Notas y mejoras planificadas para futuras sesiones de desarrollo:
 - Agregar pasajeros y/o peatones para dar vida a la escena y evitar que se vea vacía.
 - Estilo visual aún por definir (manteniendo coherencia con el croquis arquitectónico de acuarela y tinta).
 
-## 3. Mejora profunda del modelo 3D del trolebús
-- Elevar significativamente el detalle geométrico y constructivo de la carrocería, curvas frontales/traseras, interiores, ruedas, cabina, troles y acabados arquitectónicos.
+## 3. Ajuste de interiores del modelo 3D del trolebús
+- *(Avance completado)* Modelo 3D exterior actualizado con la geometría del Pullman Standard 814 (RP 911 ® en GLB), puertas articuladas de 4 hojas delanteras y traseras, parabrisas inclinado, emblema frontal y ruedas detalladas.
+- *(Pendiente)* Ajustar y refinar los interiores del trolebús (distribución, asientos, pasamanos, pozo de peldaños, cabina y terminaciones interiores).
 
 ## 4. Eventos casuales y animaciones aleatorias
 - Incorporar sucesos espontáneos típicos del recorrido, como las desconexiones/desenganches frecuentes de las plumas de la catenaria (con caída de plumas, chispazo o breve pausa para reconexión).
