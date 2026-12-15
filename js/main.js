@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PALETTES, updateSketchUniforms } from './shaders.js';
 import { buildTrolleyModel } from './trolleyModel.js';
 import { buildEnvironment } from './environment.js';
+import { buildValpoCity } from './valpoCity.js';
 import { TRANSLATIONS, SUPPORTED_LANGS } from './i18n.js';
 
 const CAMERA_PRESETS = {
@@ -58,7 +59,7 @@ function init() {
     frustumSize / 2,
     -frustumSize / 2,
     0.1,
-    140
+    260
   );
 
   camera.position.copy(CAMERA_PRESETS.isometric.pos);
@@ -69,7 +70,7 @@ function init() {
   controls.target.copy(CAMERA_PRESETS.isometric.target);
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
-  controls.minZoom = 0.55;
+  controls.minZoom = 0.42;
   controls.maxZoom = 3.1;
   controls.maxPolarAngle = Math.PI * 0.485;
   controls.minPolarAngle = 0.05;
@@ -82,6 +83,15 @@ function init() {
   const env = buildEnvironment(trolley.poleTips, PALETTES.classicGreen.ink);
   scene.add(env.group);
 
+  const cityLocationBadge = document.getElementById('city-location-badge');
+  const cityLocationText = document.getElementById('city-location-text');
+  const valpoCity = buildValpoCity('classicGreen', {
+    onLocationChange: (label) => {
+      if (cityLocationText) cityLocationText.textContent = label;
+    },
+  });
+  scene.add(valpoCity.group);
+
   // State
   const state = {
     lang: 'es',
@@ -90,6 +100,7 @@ function init() {
     pendingMotion: false,
     doorsOpen: false,
     catenaryVisible: true,
+    cityVisible: true,
     notesVisible: false,
     activeHotspotId: null,
     activePreset: 'isometric',
@@ -349,6 +360,7 @@ function init() {
     btn.addEventListener('click', () => {
       const key = btn.dataset.palette;
       trolley.setPalette(key);
+      valpoCity.setPalette(key);
       const pal = PALETTES[key];
       if (pal) {
         paperStage.style.background = `radial-gradient(circle at 50% 45%, #fcfbf7 0%, ${pal.paperBg} 64%, #efeae0 100%)`;
@@ -409,6 +421,15 @@ function init() {
     btnCatenary.setAttribute('aria-pressed', String(state.catenaryVisible));
   });
 
+  const btnCity = document.getElementById('btn-city');
+  btnCity.addEventListener('click', () => {
+    state.cityVisible = !state.cityVisible;
+    valpoCity.setVisible(state.cityVisible);
+    if (cityLocationBadge) cityLocationBadge.hidden = !state.cityVisible;
+    btnCity.classList.toggle('is-active', state.cityVisible);
+    btnCity.setAttribute('aria-pressed', String(state.cityVisible));
+  });
+
   const btnNotes = document.getElementById('btn-notes');
   btnNotes.addEventListener('click', () => {
     state.notesVisible = !state.notesVisible;
@@ -437,15 +458,21 @@ function init() {
   });
 
   document.getElementById('slider-watercolor').addEventListener('input', (e) => {
-    updateSketchUniforms({ watercolorStrength: parseFloat(e.target.value) });
+    const val = parseFloat(e.target.value);
+    updateSketchUniforms({ watercolorStrength: val });
+    valpoCity.updateUniforms({ watercolorStrength: val });
   });
 
   document.getElementById('slider-ink').addEventListener('input', (e) => {
-    updateSketchUniforms({ inkStrength: parseFloat(e.target.value) });
+    const val = parseFloat(e.target.value);
+    updateSketchUniforms({ inkStrength: val });
+    valpoCity.updateUniforms({ inkStrength: val });
   });
 
   document.getElementById('slider-hatch').addEventListener('input', (e) => {
-    updateSketchUniforms({ hatchStrength: parseFloat(e.target.value) });
+    const val = parseFloat(e.target.value);
+    updateSketchUniforms({ hatchStrength: val });
+    valpoCity.updateUniforms({ hatchStrength: val });
   });
 
   // Export PNG composited on archival paper background
@@ -542,6 +569,7 @@ function init() {
       state.isMoving = true;
     }
     env.update(dt, { isMoving: state.isMoving });
+    valpoCity.update(dt, { isMoving: state.isMoving, travelSpeed: 3.2 });
     updateCalloutPositions();
     renderer.render(scene, camera);
   }
@@ -551,6 +579,7 @@ function init() {
   window.__trolleyApp = {
     state,
     trolley,
+    valpoCity,
     camera,
     controls,
     flyToPreset,

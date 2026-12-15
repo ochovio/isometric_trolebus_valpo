@@ -286,6 +286,34 @@ body {
   pointer-events: none;
 }
 
+.city-location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  background: var(--paper-vellum);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(30, 36, 32, 0.22);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(30, 36, 32, 0.05);
+}
+
+.city-location-badge .city-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  flex-shrink: 0;
+}
+
+.city-location-badge[hidden] {
+  display: none;
+}
+
 /* Callout pins layer */
 .callouts-layer {
   position: absolute;

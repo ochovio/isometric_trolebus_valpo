@@ -71,7 +71,7 @@
           <span data-i18n="specs.voltage">520V CC</span>
         </div>
         <p class="plate-credits" id="plate-credits">
-          Proyecto realizado por <a href="https://ochovio.com" target="_blank" rel="noopener noreferrer">OCHOVIO</a> y Google Gemini | Armado con &lt;3 y webGL desde Valparaíso | Si esto te gustó, apóyame en <a href="https://ko-fi.com/ochovio" target="_blank" rel="noopener noreferrer">Ko-Fi</a><br />Modelo 3D "Trolleybus Pullman Standard" creado por RP 911 ®, obtenido desde <a href="https://3dwarehouse.sketchup.com/tos" target="_blank" rel="noopener noreferrer">3D Warehouse</a> (conforme a las condiciones de uso de la plataforma).
+          Proyecto realizado por <a href="https://ochovio.com" target="_blank" rel="noopener noreferrer">OCHOVIO</a> y Google Gemini | Armado con &lt;3 y webGL desde Valparaíso | Si esto te gustó, apóyame en <a href="https://ko-fi.com/ochovio" target="_blank" rel="noopener noreferrer">Ko-Fi</a><br />Modelo 3D "Trolleybus Pullman Standard" creado por RP 911 ®, obtenido desde <a href="https://3dwarehouse.sketchup.com/tos" target="_blank" rel="noopener noreferrer">3D Warehouse</a> (conforme a las condiciones de uso de la plataforma).<br />Datos urbanos: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL).
         </p>
       </div>
     </header>
@@ -92,6 +92,10 @@
         <span>·</span>
         <span data-i18n="hints.pan">Click derecho: mover</span>
       </aside>
+      <div id="city-location-badge" class="city-location-badge" aria-live="polite">
+        <i class="city-dot" aria-hidden="true"></i>
+        <span id="city-location-text">Av. Pedro Montt · Plaza de la Victoria</span>
+      </div>
     </div>
 
     <!-- Projected 3D architectural callout pins -->
@@ -133,6 +137,7 @@
         <button id="btn-doors" class="tool-btn" data-i18n="actions.doors" type="button" aria-pressed="false">Puertas</button>
         <button id="btn-motion" class="tool-btn" data-i18n="actions.motion" type="button" aria-pressed="false">En Marcha</button>
         <button id="btn-catenary" class="tool-btn is-active" data-i18n="actions.catenary" type="button" aria-pressed="true">Catenarias</button>
+        <button id="btn-city" class="tool-btn is-active" data-i18n="actions.city" type="button" aria-pressed="true">Ciudad</button>
         <button id="btn-notes" class="tool-btn" data-i18n="actions.notes" type="button" aria-pressed="false">Notas</button>
       </div>
 
