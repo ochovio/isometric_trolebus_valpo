@@ -62,12 +62,12 @@ function init() {
     260
   );
 
-  camera.position.copy(CAMERA_PRESETS.isometric.pos);
-  camera.zoom = CAMERA_PRESETS.isometric.zoom;
+  camera.position.copy(CAMERA_PRESETS.side.pos);
+  camera.zoom = CAMERA_PRESETS.side.zoom;
   camera.updateProjectionMatrix();
 
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.copy(CAMERA_PRESETS.isometric.target);
+  controls.target.copy(CAMERA_PRESETS.side.target);
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
   controls.minZoom = 0.42;
@@ -77,7 +77,7 @@ function init() {
   controls.update();
 
   // Build model & architectural drafting environment
-  const trolley = buildTrolleyModel('classicGreen');
+  const trolley = buildTrolleyModel('classicGreen', { initialDoorsOpen: true });
   scene.add(trolley.group);
 
   const env = buildEnvironment(trolley.poleTips, PALETTES.classicGreen.ink);
@@ -98,12 +98,12 @@ function init() {
     plateCollapsed: true,
     isMoving: false,
     pendingMotion: false,
-    doorsOpen: false,
+    doorsOpen: true,
     catenaryVisible: true,
     cityVisible: true,
     notesVisible: false,
     activeHotspotId: null,
-    activePreset: 'isometric',
+    activePreset: 'side',
   };
 
   // Smooth camera transition controller

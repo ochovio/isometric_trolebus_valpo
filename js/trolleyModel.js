@@ -301,7 +301,7 @@ function getHullThickness(meshName, role) {
   return 0;
 }
 
-export function buildTrolleyModel(initialPaletteKey = 'classicGreen') {
+export function buildTrolleyModel(initialPaletteKey = 'classicGreen', { initialDoorsOpen = false } = {}) {
   const palette = PALETTES[initialPaletteKey] || PALETTES.classicGreen;
   const root = new THREE.Group();
   root.name = 'PullmanStandard814';
@@ -330,8 +330,8 @@ export function buildTrolleyModel(initialPaletteKey = 'classicGreen') {
   };
 
   let currentPaletteKey = initialPaletteKey;
-  let targetDoorOpen = 0;
-  let currentDoorOpen = 0;
+  let targetDoorOpen = initialDoorsOpen ? 1 : 0;
+  let currentDoorOpen = initialDoorsOpen ? 1 : 0;
   let wheelAngle = 0;
 
   function applyDoorsTransform(t) {
